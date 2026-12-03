@@ -602,6 +602,7 @@ and restart Flymake to apply the changes."
    "◀── now ─────────────────────────────────────────────────")
 
   :config
+  (require 'org-habit)
   (require 'ox)
   (defun liomacs/ref-to-autoref (link backend info)
     "Replace \\\\ref{} with \\\\autoref{}."
