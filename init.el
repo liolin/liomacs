@@ -589,6 +589,7 @@ and restart Flymake to apply the changes."
    "◀── now ─────────────────────────────────────────────────")
 
   :config
+  (require 'org-habit)
   (require 'ox)
   (defun liomacs/ref-to-autoref (link backend info)
     "Replace \\\\ref{} with \\\\autoref{}."
@@ -756,6 +757,7 @@ and restart Flymake to apply the changes."
   (add-to-list 'org-latex-packages-alist '("newfloat" "minted"))
   (add-to-list 'org-latex-packages-alist '("" "subcaption"))
   (add-to-list 'org-latex-packages-alist '("" "bussproofs"))
+  (add-to-list 'org-latex-packages-alist '("" "mathtools"))
   (add-to-list 'org-latex-packages-alist '("" "amsmath"))
   (add-to-list 'org-latex-classes
                '("ost-summary"
@@ -983,6 +985,10 @@ and restart Flymake to apply the changes."
   ;; Org goto
   (setq org-goto-interface 'outline-path-completion)
   (setq org-outline-path-complete-in-steps nil))
+
+(use-package htmlize
+  :ensure t
+  :after org)
 
 ;; https://github.com/jmpunkt/ox-typst/
 (use-package ox-typst
