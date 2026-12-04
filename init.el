@@ -501,18 +501,6 @@ and restart Flymake to apply the changes."
              (if flymake-show-diagnostics-at-end-of-line
                  "Enabled" "Disabled"))))
 
-(use-package flymake-languagetool
-  :ensure t
-  :hook ((text-mode       . flymake-languagetool-load)
-         (latex-mode      . flymake-languagetool-load)
-         (org-mode        . flymake-languagetool-load)
-         (markdown-mode   . flymake-languagetool-load))
-  :custom
-  (flymake-languagetool-check-spelling t)
-  :init
-  (setopt flymake-languagetool-server-jar nil)
-  (setopt flymake-languagetool-url "http://localhost:8081"))
-
 (use-package flyspell
   :ensure nil
   :defer t
@@ -531,8 +519,7 @@ and restart Flymake to apply the changes."
 (use-package whitespace
   :ensure nil
   :defer t
-  :hook (before-save . whitespace-cleanup)
-  )
+  :hook (before-save . whitespace-cleanup))
 
 (use-package minibuffer
   :ensure nil
@@ -1052,9 +1039,9 @@ and restart Flymake to apply the changes."
   :init
   (defun emacs-solo/sudo-edit (&optional arg)
     "Edit currently visited file as root.
-                 With a prefix ARG prompt for a file to visit.
-                 Will also prompt for a file to visit if current
-                 buffer is not visiting a file."
+         With a prefix ARG prompt for a file to visit.
+         Will also prompt for a file to visit if current
+         buffer is not visiting a file."
     (interactive "P")
     (if (or arg (not buffer-file-name))
         (find-file (concat "/sudo:root@localhost:"
@@ -1187,16 +1174,6 @@ and restart Flymake to apply the changes."
   :defer t
   :config
   (add-to-list 'treesit-language-source-alist '(toml "https://github.com/ikatyang/tree-sitter-toml" "master" "src")))
-
-;;; MARKDOWN-TS-MODE
-(use-package markdown-ts-mode
-  :ensure t
-  :mode "\\.md\\'"
-  :defer t
-  :config
-  (add-to-list 'major-mode-remap-alist '(markdown-mode . markdown-ts-mode))
-  (add-to-list 'treesit-language-source-alist '(markdown "https://github.com/tree-sitter-grammars/tree-sitter-markdown" "split_parser" "tree-sitter-markdown/src"))
-  (add-to-list 'treesit-language-source-alist '(markdown-inline "https://github.com/tree-sitter-grammars/tree-sitter-markdown" "split_parser" "tree-sitter-markdown-inline/src")))
 
 ;;; YAML-TS-MODE
 (use-package yaml-ts-mode
@@ -1692,14 +1669,6 @@ and restart Flymake to apply the changes."
                           :stream t
                           :key #'liomacs/get-llmhub-key
                           :models '("best-code" "best-chat"))))
-
-;;; ECA
-(use-package eca
-  :ensure t
-  :defer t
-  :custom
-  (eca-extra-args '("--config-file" "/home/liolin/.config/eca/config.json")))
-
 
 (use-package restclient
   :ensure t
