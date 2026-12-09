@@ -1351,6 +1351,7 @@ and restart Flymake to apply the changes."
   :ensure t
   :hook
   (pdf-view-mode . (lambda () (blink-cursor-mode -1)))
+  (pdf-view-mode . pdf-view-themed-minor-mode)
   :config
   (pdf-tools-install))
 
