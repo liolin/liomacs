@@ -1263,7 +1263,7 @@ and restart Flymake to apply the changes."
   (org-roam-dailies-directory "daily/")
   (org-roam-completion-everywhere nil)
   (org-roam-capture-templates
-   '(("d" "default" plain "\n- tags :: %?"
+   '(("d" "default" plain "\n- source :: %?"
       :target (file+head "%<%Y%m%d%H%M%S>-${slug}.org"
                          "#+title: ${title}\n")
       :unnarrowed t)
@@ -1322,9 +1322,10 @@ and restart Flymake to apply the changes."
   (defun liomacs/ox-latex-add-conf (backend)
     (when (and (org-roam-node-at-point)
                (eq backend 'latex))
-      (save-excursion
-        (goto-char (liomacs/--end-location-first-property-drawer))
-        (insert "\n#+INCLUDE: ./setup.conf\n"))))
+      (let ((path (expand-file-name "setup.conf" org-roam-directory)))
+        (save-excursion
+          (goto-char (liomacs/--end-location-first-property-drawer))
+          (insert (format "\n#+INCLUDE: %s\n" path))))))
 
   (require 'org-roam-export)
   (add-hook 'org-export-before-processing-functions 'liomacs/ox-html-add-extra-sections)
