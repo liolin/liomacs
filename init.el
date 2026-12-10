@@ -1669,7 +1669,7 @@ and restart Flymake to apply the changes."
   :ensure t
   :defer t
   :custom
-  (setopt gptel-default-mode 'org-mode)
+  (gptel-default-mode 'org-mode)
   :config
   (require 'auth-source-pass)
   (auth-source-pass-enable)
